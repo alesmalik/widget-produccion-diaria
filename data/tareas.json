@@ -1,0 +1,37 @@
+[
+  {"id":"pop-01","genero":"Pop","titulo":"Gancho de 4 compases","detalle":"Escribe 3 melodías para el mismo loop I-V-vi-IV y quédate con la más pegadiza.","minutos":20,"equipo":[]},
+  {"id":"pop-02","genero":"Pop","titulo":"Pre-coro que suba","detalle":"Crea tensión en 8 compases: bajo pedal, redoble creciente y filtro abriéndose.","minutos":25,"equipo":[]},
+  {"id":"pop-03","genero":"Pop","titulo":"Topline en tarareo","detalle":"Graba 5 tomas de melodía sin letra sobre un coro y elige las mejores frases.","minutos":20,"equipo":["microfono"]},
+  {"id":"pop-04","genero":"Pop","titulo":"Doblajes del coro","detalle":"Graba la voz principal, dos dobles abiertos en el paneo y una armonía.","minutos":30,"equipo":["microfono"]},
+  {"id":"pop-05","genero":"Pop","titulo":"Synth de estribillo","detalle":"Diseña desde cero un lead con 2 osciladores, unísono y una envolvente corta.","minutos":20,"equipo":[]},
+  {"id":"pop-06","genero":"Pop","titulo":"Rasgueo base","detalle":"Graba 8 compases de guitarra rítmica, dos tomas, y panéalas a los lados.","minutos":25,"equipo":["guitarra"]},
+  {"id":"pop-07","genero":"Pop","titulo":"Drop de contraste","detalle":"Arma un verso mínimo y un coro lleno. Que el cambio se note sin subir volumen.","minutos":30,"equipo":[]},
+  {"id":"pop-08","genero":"Pop","titulo":"Acordes en vivo","detalle":"Toca una progresión de 8 compases sin cuantizar y corrige solo lo necesario.","minutos":15,"equipo":["midi"]},
+
+  {"id":"rnb-01","genero":"R&B","titulo":"Acordes con séptimas","detalle":"Haz una progresión de 4 acordes con 7as y 9as y busca inversiones suaves.","minutos":20,"equipo":[]},
+  {"id":"rnb-02","genero":"R&B","titulo":"Groove con swing","detalle":"Programa batería lenta (65-85 BPM) con hats en swing y ghost notes.","minutos":20,"equipo":[]},
+  {"id":"rnb-03","genero":"R&B","titulo":"Bajo con glides","detalle":"Escribe un bajo de 4 compases con slides y silencios que respiren.","minutos":15,"equipo":[]},
+  {"id":"rnb-04","genero":"R&B","titulo":"Capas de armonías","detalle":"Apila 3 voces sobre una frase corta y equilibra el volumen de cada una.","minutos":30,"equipo":["microfono"]},
+  {"id":"rnb-05","genero":"R&B","titulo":"Ad-libs con ambiente","detalle":"Graba ad-libs y trátalos con delay y reverb en envíos separados.","minutos":20,"equipo":["microfono"]},
+  {"id":"rnb-06","genero":"R&B","titulo":"Sample propio","detalle":"Haz un loop de acordes, expórtalo, bájalo de tono y córtalo en 4 trozos.","minutos":25,"equipo":[]},
+  {"id":"rnb-07","genero":"R&B","titulo":"Teclas expresivas","detalle":"Toca un Rhodes cuidando la dinámica. Graba 3 tomas y combina la mejor.","minutos":20,"equipo":["midi"]},
+  {"id":"rnb-08","genero":"R&B","titulo":"Licks de guitarra","detalle":"Graba 4 respuestas cortas entre acordes, con chorus y un poco de reverb.","minutos":25,"equipo":["guitarra"]},
+
+  {"id":"hh-01","genero":"Hip-Hop","titulo":"Boom bap en 20","detalle":"A 90 BPM: kick, snare y hats con swing. Cambia el patrón en el compás 4.","minutos":20,"equipo":[]},
+  {"id":"hh-02","genero":"Hip-Hop","titulo":"Flip de sample","detalle":"Trocea un loop libre de derechos en 8 cortes y reordénalos en una idea nueva.","minutos":30,"equipo":[]},
+  {"id":"hh-03","genero":"Hip-Hop","titulo":"808 afinado","detalle":"Escribe una línea de 808 en la tonalidad del beat y ajusta saturación.","minutos":15,"equipo":[]},
+  {"id":"hh-04","genero":"Hip-Hop","titulo":"Hats de trap","detalle":"Programa hats con tresillos, rolls y variaciones de velocity en 8 compases.","minutos":15,"equipo":[]},
+  {"id":"hh-05","genero":"Hip-Hop","titulo":"Finger drumming","detalle":"Toca el patrón de batería en pads, sin cuantizar al 100%.","minutos":20,"equipo":["midi"]},
+  {"id":"hh-06","genero":"Hip-Hop","titulo":"Flow de referencia","detalle":"Graba 8 compases balbuceando flows para probar dónde respira el beat.","minutos":15,"equipo":["microfono"]},
+  {"id":"hh-07","genero":"Hip-Hop","titulo":"Estructura completa","detalle":"Convierte un loop en intro, verso, coro y outro quitando y poniendo capas.","minutos":30,"equipo":[]},
+  {"id":"hh-08","genero":"Hip-Hop","titulo":"Textura lo-fi","detalle":"Degrada un piano con filtro, ruido de vinilo y saturación. Compara antes/después.","minutos":20,"equipo":[]},
+
+  {"id":"reg-01","genero":"Reggaeton","titulo":"Dembow desde cero","detalle":"A 92 BPM, arma kick y snare de dembow y prueba 3 cajas distintas.","minutos":15,"equipo":[]},
+  {"id":"reg-02","genero":"Reggaeton","titulo":"Bajo que rebote","detalle":"Escribe un sub que dialogue con el kick y aplica sidechain suave.","minutos":20,"equipo":[]},
+  {"id":"reg-03","genero":"Reggaeton","titulo":"Pluck melódico","detalle":"Crea un riff de 4 compases en tono menor con un pluck y delay en corcheas.","minutos":20,"equipo":[]},
+  {"id":"reg-04","genero":"Reggaeton","titulo":"Percusión con sabor","detalle":"Suma timbal, shaker y güiro sobre el dembow sin saturar la mezcla.","minutos":20,"equipo":[]},
+  {"id":"reg-05","genero":"Reggaeton","titulo":"Cortes y transiciones","detalle":"Haz 3 transiciones: corte de beat, fill de caja y filtro antes del coro.","minutos":25,"equipo":[]},
+  {"id":"reg-06","genero":"Reggaeton","titulo":"Coro pegajoso","detalle":"Graba un coro de 8 compases con una frase repetible y prueba autotune.","minutos":30,"equipo":["microfono"]},
+  {"id":"reg-07","genero":"Reggaeton","titulo":"Riff en teclado","detalle":"Improvisa sobre el dembow 5 minutos y rescata el mejor riff.","minutos":20,"equipo":["midi"]},
+  {"id":"reg-08","genero":"Reggaeton","titulo":"Guitarra urbana","detalle":"Graba un arpegio de 4 compases, filtra graves y súmalo al dembow.","minutos":25,"equipo":["guitarra"]}
+]

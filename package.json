@@ -1,0 +1,16 @@
+{
+  "name": "widget-produccion-diaria",
+  "version": "1.0.0",
+  "description": "Widget de escritorio con 2 tareas diarias de producción musical",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "private": true,
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

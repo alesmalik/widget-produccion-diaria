@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Producción diaria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <span id="racha" title="Días seguidos con al menos 1 tarea">🔥 0 días</span>
+    <nav>
+      <button id="fijar" title="Siempre encima" aria-label="Siempre encima" aria-pressed="false">📌</button>
+      <button id="minimizar" title="Minimizar" aria-label="Minimizar">–</button>
+      <button id="cerrar" title="Cerrar" aria-label="Cerrar">✕</button>
+    </nav>
+  </header>
+
+  <main id="tareas"></main>
+
+  <footer>
+    <span id="tiempo">20:00</span>
+    <button id="iniciar">Iniciar</button>
+    <button id="reiniciar" title="Reiniciar temporizador" aria-label="Reiniciar temporizador">↺</button>
+  </footer>
+
+  <template id="plantilla">
+    <article>
+      <div class="meta">
+        <span class="genero"></span>
+        <span class="info"></span>
+        <button class="cambiar" title="No tengo el equipo / quiero otra">⇄ Cambiar</button>
+      </div>
+      <label>
+        <input type="checkbox">
+        <span class="titulo"></span>
+      </label>
+      <p class="detalle"></p>
+    </article>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

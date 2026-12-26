@@ -1,0 +1,112 @@
+:root {
+  --fondo: #111114;
+  --tarjeta: #1a1a1f;
+  --borde: #27272e;
+  --texto: #ececf1;
+  --suave: #8b8b96;
+  --acento: #a78bfa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 320px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+header, footer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 12px;
+}
+
+header {
+  height: 40px;
+  justify-content: space-between;
+  font-weight: 600;
+  -webkit-app-region: drag;
+}
+
+nav, button, label { -webkit-app-region: no-drag; }
+nav { display: flex; gap: 2px; }
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--suave);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--borde); color: var(--texto); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--acento); }
+
+nav button { width: 26px; height: 24px; }
+#fijar { filter: grayscale(1); opacity: .45; }
+#fijar[aria-pressed="true"] { filter: none; opacity: 1; background: var(--borde); }
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+article {
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 10px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--suave);
+}
+.genero { color: var(--acento); font-weight: 700; text-transform: uppercase; }
+.info { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cambiar { padding: 2px 6px; white-space: nowrap; }
+.cambiar:disabled { visibility: hidden; }
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+input { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--acento); }
+
+.detalle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--suave);
+  font-size: 12px;
+}
+
+article.completada { opacity: .5; }
+article.completada .titulo { text-decoration: line-through; }
+
+footer { height: 52px; gap: 8px; }
+#tiempo { flex: 1; font-size: 22px; font-variant-numeric: tabular-nums; }
+#tiempo.fin { color: var(--acento); }
+footer button { height: 28px; padding: 0 12px; background: var(--tarjeta); color: var(--texto); }
