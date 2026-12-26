@@ -8,13 +8,15 @@ const tareas = require('./data/tareas.json');
 
 const ANCHO = 320;
 const ALTO = 420;
+const ANCHO_MIN = 280;
+const ALTO_MIN = 360;
 
 let ventana;
 let estado;
 const rutaEstado = () => path.join(app.getPath('userData'), 'estado.json');
 
 function cargarEstado() {
-  const base = { historial: {}, fijada: false, posicion: null };
+  const base = { historial: {}, fijada: false, posicion: null, tamano: null };
   try {
     const leido = JSON.parse(fs.readFileSync(rutaEstado(), 'utf8'));
     if (typeof leido?.historial !== 'object' || !leido.historial) throw new Error('formato inválido');
@@ -64,11 +66,21 @@ function accionDelDia(fecha, accion) {
   return vista();
 }
 
-function posicionVisible(posicion) {
+// Tamaño guardado, o el inicial si falta o no es válido; nunca por debajo del mínimo.
+function tamanoGuardado(tamano) {
+  const medida = (valor, inicial, minimo) =>
+    Number.isFinite(valor) ? Math.max(minimo, Math.round(valor)) : inicial;
+  return {
+    width: medida(tamano?.ancho, ANCHO, ANCHO_MIN),
+    height: medida(tamano?.alto, ALTO, ALTO_MIN),
+  };
+}
+
+function posicionVisible(posicion, { width }) {
   if (!posicion) return {};
   const visible = screen.getAllDisplays().some(({ workArea: a }) =>
     posicion.x >= a.x && posicion.y >= a.y &&
-    posicion.x + ANCHO <= a.x + a.width && posicion.y + 40 <= a.y + a.height);
+    posicion.x + width <= a.x + a.width && posicion.y + 40 <= a.y + a.height);
   return visible ? posicion : {};
 }
 
@@ -77,13 +89,15 @@ function aplicarFijada() {
 }
 
 function crearVentana() {
+  const tamano = tamanoGuardado(estado.tamano);
   ventana = new BrowserWindow({
-    width: ANCHO,
-    height: ALTO,
-    ...posicionVisible(estado.posicion),
+    ...tamano,
+    minWidth: ANCHO_MIN,
+    minHeight: ALTO_MIN,
+    ...posicionVisible(estado.posicion, tamano),
     useContentSize: true,
     frame: false,
-    resizable: false,
+    resizable: true,
     maximizable: false,
     fullscreenable: false,
     backgroundColor: '#111114',
@@ -103,6 +117,8 @@ function crearVentana() {
   ventana.on('close', () => {
     const [x, y] = ventana.getPosition();
     estado.posicion = { x, y };
+    const [ancho, alto] = ventana.getContentSize();
+    estado.tamano = { ancho, alto };
     guardarEstado();
   });
   ventana.on('closed', () => { ventana = null; });

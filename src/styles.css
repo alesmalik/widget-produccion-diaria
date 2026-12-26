@@ -10,8 +10,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  width: 320px;
-  height: 420px;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -57,12 +56,15 @@ main {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr 1fr;
+  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 0 10px;
 }
 
 article {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
   padding: 8px 10px;
@@ -73,6 +75,7 @@ article {
 
 .meta {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
   font-size: 11px;
@@ -85,28 +88,34 @@ article {
 
 label {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
   margin: 6px 0 4px;
-  font-size: 14px;
+  font-size: clamp(14px, min(4.4vw, 3.4vh), 20px);
   font-weight: 600;
   cursor: pointer;
 }
 input { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--acento); }
 
+/* Ocupa el alto que sobre en la tarjeta; si el texto no cabe, se desplaza. */
 .detalle {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   color: var(--suave);
-  font-size: 12px;
+  font-size: clamp(12px, min(3.8vw, 2.9vh), 17px);
 }
 
 article.completada { opacity: .5; }
 article.completada .titulo { text-decoration: line-through; }
 
-footer { height: 52px; gap: 8px; }
-#tiempo { flex: 1; font-size: 22px; font-variant-numeric: tabular-nums; }
+footer { height: clamp(52px, 12.4vh, 96px); gap: 8px; }
+#tiempo { flex: 1; font-size: clamp(22px, min(7vw, 5.2vh), 52px); font-variant-numeric: tabular-nums; }
 #tiempo.fin { color: var(--acento); }
 footer button { height: 28px; padding: 0 12px; background: var(--tarjeta); color: var(--texto); }
+
+/* Ventana apaisada: las tarjetas pasan a ir una al lado de la otra. */
+@media (min-width: 560px) and (min-aspect-ratio: 1/1) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
