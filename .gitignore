@@ -1,1 +1,21 @@
+# Dependencias y compilados
 node_modules/
+dist/
+
+# Sistema
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Datos locales y privados
+.env
+.env.*
+estado.json
+estado.json.*
+.claude/

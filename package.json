@@ -5,12 +5,34 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "electron-builder --mac dir"
   },
   "private": true,
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "electron": "^45.8.2"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.widget-produccion-diaria",
+    "productName": "Produccion Diaria",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "data/**"
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false
+    }
   }
 }
